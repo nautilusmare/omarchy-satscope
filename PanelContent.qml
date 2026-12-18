@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -8,7 +9,7 @@ Flickable {
 
   property QtObject widget: null
 
-  readonly property color fg: widget && widget.bar ? widget.bar.barForeground : Color.foreground
+  readonly property color fg: widget && widget.bar ? widget.bar.barForeground : Commons.Color.foreground
   readonly property color accent: fg
   readonly property string fontFamily: widget && widget.bar ? widget.bar.fontFamily : Style.font.family
   readonly property string sym: widget ? Model.currencySymbol(widget.currency) : "$"
@@ -739,7 +740,7 @@ Flickable {
           x: Math.max(0, Math.min(fngTrack.width - width, (fngTrack.width - width) * fngRow.value / 100))
           color: panel.fg
           border.width: 1
-          border.color: Color.background
+          border.color: Commons.Color.background
 
           Behavior on x {
             NumberAnimation { duration: 220; easing.type: Easing.OutCubic }

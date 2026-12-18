@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -100,7 +101,7 @@ Panel {
 
   readonly property color upColor: Model.UP_COLOR
   readonly property color downColor: Model.DOWN_COLOR
-  readonly property color neutralColor: bar ? bar.barForeground : Color.foreground
+  readonly property color neutralColor: bar ? bar.barForeground : Commons.Color.foreground
   readonly property color priceColor: neutralColor
   readonly property double sparkChange: {
     if (isFinite(changePct)) return changePct
